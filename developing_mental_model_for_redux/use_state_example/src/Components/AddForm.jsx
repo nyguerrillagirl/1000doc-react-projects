@@ -1,5 +1,5 @@
 import { useState } from 'react';
-
+import './AddForm.css';
 // This component is responsible for rendering a form to add a new book. 
 // It takes an onAdd prop, which is a function that will be called when 
 // the form is submitted with the new book data.
@@ -25,6 +25,7 @@ function AddForm({ onAdd }) {
       id: crypto.randomUUID(),
       title: newBookData.title,
       author: newBookData.author,
+      isbn: newBookData.isbn,
       read: false
     };
 
@@ -34,31 +35,43 @@ function AddForm({ onAdd }) {
     setNewBookData(createEmptyBook());
   }
 
+  function handleInputChange(e) {
+    const { name, value } = e.target;
+    setNewBookData({ ...newBookData, [name]: value });
+  }
+
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Book title"
-        value={newBookData.title}
-        onChange={e => setNewBookData({ ...newBookData, title: e.target.value })}
-      />
-     
+    <div className="add-form-container">
+      <h3>Add a New Book</h3>
+      <form onSubmit={handleSubmit} >
         <input
-            type="text"
-            placeholder="Author"
-            value={newBookData.author}
-            onChange={e => setNewBookData({ ...newBookData, author: e.target.value })}
-        />
-       
-        <input
-            type="text"
-            placeholder="ISBN"
-            value={newBookData.isbn}
-            onChange={e => setNewBookData({ ...newBookData, isbn: e.target.value })}
+          type="text"
+          name="title"
+          placeholder="Book title"
+          value={newBookData.title}
+          onChange={handleInputChange}
         />
       
-      <button type="submit">Add</button>
-    </form>
+          <input
+              type="text"
+              name="author"
+              placeholder="Author"
+              value={newBookData.author}
+              onChange={handleInputChange}
+          />
+        
+          <input
+              type="text"
+              name="isbn"
+              value={newBookData.isbn}
+              placeholder="ISBN"
+              onChange={handleInputChange}
+          />
+        <div>
+          <button className="add-button" type="submit">Add</button>
+        </div>
+      </form>
+    </div>
   );
 }
 

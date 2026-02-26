@@ -1,3 +1,4 @@
+import AddForm from './AddForm';
 import './BookList.css';
 import ShowBookItems from './ShowBookItems';
 import { useState, useEffect } from 'react';    
@@ -37,6 +38,11 @@ function BookList() {
         );
     };
 
+    // function to add a new book to the list
+    const addBook = (newBook) => {
+        setBooks([...books, newBook]);
+    };
+
     if (error !== null) {
         return <div>An error has occurred: {error.message}</div>;
     } else if ( !books || books.length === 0) {
@@ -46,6 +52,7 @@ function BookList() {
         return (
             <div>
                 <h2>My Book List</h2>
+                <AddForm onAdd={addBook} />
                 <ShowBookItems books={books} deleteBookFunction={deleteBook} toggleReadStatusFunction={toggleReadStatus} />
             </div>
         );
