@@ -24,8 +24,6 @@ function BookList() {
     const [books, dispatch] = useReducer(bookReducer, []);
     const [error, setError] = useState(null);
 
-
-
     // Get the book list from external source (json-server)
     useEffect(() => {
         console.log("In useEffect....")
