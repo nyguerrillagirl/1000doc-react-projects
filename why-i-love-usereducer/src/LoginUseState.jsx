@@ -15,6 +15,8 @@ function LoginUseState() {
         try {
             await login({username, password});
             setIsLoggedIn(true);
+            setUsername('');
+            setPassword('');
         } catch (error) {
             setError("Incorrect username or password");
         } finally {
@@ -23,7 +25,12 @@ function LoginUseState() {
     };
 
     if (isLoggedIn) {
-        return <h1>Welcome, {username}!</h1>
+        return (
+            <div className="App2">
+                <h1>Welcome, {username}!</h1>
+                <button onClick={() => setIsLoggedIn(false)}>Logout</button>
+            </div>
+        );
     } else {
         return (
             <div className="App">
